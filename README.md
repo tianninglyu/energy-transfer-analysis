@@ -36,7 +36,7 @@ In general the following parameters are available
 -  `-forced`               output is actively forced
 -  `--eos {isothermal,adiabatic}` set equation of state
 -  `--gamma GAMMA`         set adiabatic gamma index
--   `-approx-isothermal`    assume c_s^2 / gamma = p/rho = 1
+-   `-approx-isothermal`    assume c_s^2 / gamma = p/rho = 0.01 (c_s = 0.1)
 -   `--terms {All,Int,UU,BUT,BUP,UBT,UBPb,BB,BUPbb,UBPbb,SS,SU,US,PU,FU}` set energy transfer terms to analyze
 -  `--binning {log,lin,test}`  set binning used in energy transfer analysis
    - `lin` leads to linearly equally spaced bins with boundaries at $k = 0.5,1.5,2.5,...,Res/2$
@@ -90,11 +90,11 @@ The notebook `sample_flow_analysis.ipynb` contains examples on how to analyze/vi
 
 # Current limitations
 - data is assumed to be in a periodic box with side length 1 and equal grid spacing
-- pressure is calculated with $c_s = 1$ in the isothermal EOS case
+- pressure is calculated with $c_s = 0.1$ in the isothermal EOS case
 - wavenumber are implicitly normalized (k = 1, ...)
 - only slab decomposition (of equal size) among MPI processes 
 - units are hard coded/implicitly assumes
- - velocity has units of speed of sound (with $c_s = 1$)
+ - velocity has units of speed of sound (with $c_s = 0.1$)
  - magnetic field includes $1/\sqrt{4 \pi}$
 
 # Adding new simulation output

@@ -242,11 +242,12 @@ class FlowAnalysis:
             plasmaBeta = 2.* P / B2
         elif self.eos == 'isothermal':
             if self.rank == 0:
-                print('Warning: assuming c_s = 1 for isothermal EOS')
-            TotPres = rho + B2/2.
-            corrPBcomp = self.get_corr_coeff(rho,np.sqrt(B2)/rho**(2./3.))
+                print('Warning: assuming c_s = 0.1 for isothermal EOS')
+            Piso = 0.01 * rho
+            TotPres = Piso + B2/2.
+            corrPBcomp = self.get_corr_coeff(Piso,np.sqrt(B2)/rho**(2./3.))
             
-            plasmaBeta = 2.*rho/B2
+            plasmaBeta = 2.*Piso/B2
         else:
             raise SystemExit('Unknown EOS', self.eos)
 

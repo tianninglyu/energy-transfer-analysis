@@ -154,8 +154,8 @@ def readAllFieldsWithYT(fields,loadPath,Res,
         fields['P'] = ad[pressField].d
     else:
         if rank == 0:
-            print("WARNING: assuming isothermal EOS with c_s = 1, i.e. P = rho")
-        fields['P'] = fields['rho']
+            print("WARNING: assuming isothermal EOS with c_s = 0.1, i.e. P = 0.01 * rho")
+        fields['P'] = 0.01 * fields['rho']
     
     if velFields is not None:
         U = np.zeros((3,) + pencil_shape,dtype=np.float64)
@@ -362,7 +362,7 @@ def readAllFieldsWithHDF(fields,loadPath,Res,
         fields['P'] = readOneFieldWithX(loadPath,pField,Res,order)
 #TODO FIXME for new layout
 #    else:
-#        # CAREFUL assuming isothermal EOS here with c_s = 1 -> P = rho in code units
+#        # CAREFUL assuming isothermal EOS here with c_s = 0.1 -> P = 0.01 * rho in code units
 #        if rank == 0:
-#            print("WARNING: remember assuming isothermal EOS with c_s = 1, i.e. P = rho")
-#        P = rho
+#            print("WARNING: remember assuming isothermal EOS with c_s = 0.1, i.e. P = 0.01 * rho")
+#        P = 0.01 * rho

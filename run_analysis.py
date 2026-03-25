@@ -76,7 +76,7 @@ parser.add_argument('--gamma',
 parser.add_argument('-approx-isothermal',
                     action='store_true',
                     default=False,
-                    help='assume c_s^2 / gamma = p/rho = 1')
+                    help='assume c_s^2 / gamma = p/rho = 0.01 (c_s = 0.1)')
                        
 
 parser.add_argument('--terms',
